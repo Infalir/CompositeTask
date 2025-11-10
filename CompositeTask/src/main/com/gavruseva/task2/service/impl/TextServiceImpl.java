@@ -29,7 +29,9 @@ public class TextServiceImpl implements TextService {
         TextComposite newSentence = new TextComposite(ComponentType.SENTENCE);
         List<TextComponent> lexemes = sentence.getChildren();
         if(lexemes.size() == 1){
-          newSentence = (TextComposite) sentence;
+          newSentence.addComponent(lexemes.get(0));
+          newParagraph.addComponent(newSentence);
+          continue;
         }
         TextComponent firstLexeme = lexemes.get(0);
         TextComponent lastLexeme = lexemes.get(lexemes.size()-1);
