@@ -6,7 +6,7 @@ import main.com.gavruseva.task2.entity.TextComposite;
 import main.com.gavruseva.task2.exception.CompositeException;
 
 public class ParagraphParser extends AbstractBaseParser{
-  private static final String PARAGRAPH_REGEX = "[\\n\\t]+";
+  private static final String PARAGRAPH_REGEX = "\\n{2,}|\\t+";
 
   @Override
   public void parse(String text, TextComponent component) throws CompositeException {

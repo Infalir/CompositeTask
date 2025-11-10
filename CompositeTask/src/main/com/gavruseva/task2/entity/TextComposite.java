@@ -38,7 +38,7 @@ public class TextComposite implements TextComponent {
       builder.append(component.toString());
       switch(component.getComponentType()){
         case PARAGRAPH -> builder.append("\n\n");
-        case SENTENCE, LEXEME -> builder.append("\\s");
+        case SENTENCE, LEXEME -> builder.append(" ");
       }
     }
     return builder.toString().trim();
