@@ -6,11 +6,12 @@ import main.com.gavruseva.task2.entity.TextComposite;
 import main.com.gavruseva.task2.exception.CompositeException;
 import main.com.gavruseva.task2.reader.TextReader;
 import main.com.gavruseva.task2.parser.*;
-
-import java.util.concurrent.CompletionException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Main {
-    private static final String FILE_PATH = "data/text.txt";
+    private final static Logger logger = LogManager.getLogger();
+    private static final String FILE_PATH = "data.txt";
 
     public static void main(String[] args) {
         try {
@@ -28,11 +29,10 @@ public class Main {
             wordAndPunctuationParser.setNextParser(letterParser);
             TextComponent textComposite = new TextComposite(ComponentType.TEXT);
             paragraphParser.parse(text, textComposite);
-            System.out.println(textComposite);
-
-            String textCompositeString = textComposite.toString();
+            logger.info(textComposite);
 
         } catch (CompositeException e) {
+            logger.error("Couldn't parse the text in the file {}", FILE_PATH, e);
             e.printStackTrace();
         }
 
